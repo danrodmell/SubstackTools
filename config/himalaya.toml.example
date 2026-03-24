@@ -1,0 +1,22 @@
+default = "gmail"
+
+[[accounts]]
+name = "gmail"
+email = "your-email@gmail.com"
+imap_host = "imap.gmail.com"
+imap_port = 993
+smtp_host = "smtp.gmail.com"
+smtp_port = 587
+oauth2 = false
+id_token = ""
+refresh_token = "YOUR_APP_PASSWORD_HERE"
+access_token = ""
+secret = ""
+
+[accounts.gmail.folder_aliases]
+trash = "[Gmail]/Papelera"
+junk = "[Gmail]/Spam"
+sent = "[Gmail]/Enviados"
+drafts = "[Gmail]/Borradores"
+all = "[Gmail]/Todos"
+archive = "[Gmail]/Archivados"

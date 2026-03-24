@@ -6,6 +6,36 @@ Your inbox is a disaster. 100k+ emails, mostly junk, newsletters, and notificati
 ## The Solution
 An automated email cleaning system that leverages `himalaya` (CLI email client) and Python scripts to nuke thousands of junk emails while preserving what matters.
 
+## The Methodology: How to Nuke 100k Emails Safely
+
+This system follows a four-step methodology designed for scale and safety:
+
+### Step 1: Pattern Definition (The "Filter")
+We don't just delete everything. We use `src/cleaner.py` to define a `PATTERNS` list. This includes common junk-mail keywords like "newsletter", "sale", "noreply", and specific social media domains.
+- **Safety**: The `PERSONAL_DOMAINS` list prevents deleting emails from real people (e.g., @gmail.com, @hotmail.com).
+
+### Step 2: Targeted Scanning (The "Sniper")
+For specific high-volume offenders that you KNOW you don't need, we use `src/sender_scan.py`. This script ignores dates and focuses solely on specific senders (e.g., "LinkedIn", "Pinterest") to clear thousands of emails in one go.
+
+### Step 3: Batch Processing (The "Pacer")
+Gmail and most CLI clients will time out if you try to delete 100k emails at once. Our methodology uses **Batching**:
+- Process 200 emails at a time.
+- Stop after ~250-500 deletions per batch.
+- This ensures the connection stays stable and we don't get throttled.
+
+### Step 4: The Continuous Loop (The "Cron")
+The `scripts/final_cron.sh` script automates the process by running a batch, sleeping for 120 seconds, and repeating. This allows the system to work in the background over a weekend without manual intervention.
+
+---
+
+## Quick Start (Vibe Coder Edition)
+Run the automated setup script to get everything ready in one go:
+```bash
+bash scripts/setup.sh
+```
+
+---
+
 ## Project Structure
 ```text
 email-cleaner/
